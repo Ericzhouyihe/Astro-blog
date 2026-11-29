@@ -1,19 +1,21 @@
 ---
-title: 大模型与 Agent 基础概念
+title: 第1章 大模型与 Agent 基础概念
 published: 2026-11-26
 tags:
-  - LLM
   - Agent
-  - Transformer
+  - LLM
   - Prompt
   - Embedding
+  - Transformer
+  - RAG
   - Function-Calling
-  - Token
   - 面试题
 category: Python 与 AI 应用开发
 description: 29章渐进式可视化教程，动画拆解 AI Agent 核心概念。覆盖 LLM、LangGraph、MCP、ReAct、记忆系统、RAG、Function Calling 等，配套 508 道面试题和在线考试，助你面试通关。
 url: https://ai-agent-guide.xiaofuge.cn/
 ---
+> 引用自：小傅哥「AI Agent 智能体」 · [第1章 大模型与 Agent 基础概念](https://ai-agent-guide.xiaofuge.cn/#ch01)
+
 理解 LLM 的核心概念，把握从 ChatBot 到 Agent 的跃迁路径
 
 🧭 本章先抓住这条主线
@@ -423,7 +425,7 @@ public class CacheFriendlyPromptBuilder {
 
 面试中被问到"大模型底层是什么架构"，90% 的人会回答"Transformer"，但能讲清楚 Transformer 到底怎么工作的却不到 10%。这一节不深入数学推导，而是帮你建立 **足够应对面试的架构直觉** 。
 
-Transformer 是 2017 年 Google 论文《Attention Is All You Need》提出的架构，核心创新是 **完全抛弃 RNN 和 CNN，仅用 Attention 机制处理序列** 。所有现代大模型（AI、Claude、Gemini、DeepSeek、Qwen）都基于 Transformer，区别在于细节变体（Decoder-Only、RoPE 位置编码、GQA 注意力等）。
+Transformer 是 2017 年 Google 论文 [《Attention Is All You Need》](https://arxiv.org/abs/1706.03762)（Vaswani 等）提出的架构，核心创新是 **完全抛弃 RNN 和 CNN，仅用 Attention 机制处理序列** 。所有现代大模型（AI、Claude、Gemini、DeepSeek、Qwen）都基于 Transformer，区别在于细节变体（Decoder-Only、RoPE 位置编码、GQA 注意力等）。
 
 ### 为什么要用 Attention？——RNN 的致命缺陷
 
@@ -567,7 +569,7 @@ SFT（Supervised Fine-Tuning，监督微调）的核心目标：让基座模型�
 }
 ```
 
-SFT 数据量通常在 **1万~10万条** （远小于预训练的万亿级），但质量要求极高——每条数据都由人工标注员精心编写。LIMA 论文证明仅 1000 条高质量数据就能显著提升模型对话能力。
+SFT 数据量通常在 **1万~10万条** （远小于预训练的万亿级），但质量要求极高——每条数据都由人工标注员精心编写。[LIMA 论文](https://arxiv.org/abs/2305.11206)（Meta AI，2023）证明仅 1000 条高质量数据就能显著提升模型对话能力。
 
 SFT 的本质是 **行为模仿**——让模型模仿人类专家的回答方式。它不改模型的底层知识（那些是预训练学的），而是教模型 **什么时候该用什么知识、以什么格式输出** 。SFT 后的模型已经能正常对话了，但还有一个问题：模型不知道什么是"好的回答"。它只会模仿训练数据中的回答风格，但不一定能产出人类真正偏好的内容。这就是 RLHF 要解决的。
 
@@ -1019,7 +1021,7 @@ flowchart TD
 
 前面讲了 Token、Prompt、Embedding、Function Calling 这些"零件"，现在来看怎么把它们组装成 Agent。核心在于 **思维框架**——决定 Agent 如何思考、何时行动、如何纠错的顶层设计。
 
-目前主流框架有四种，它们是 **递进的** ，而非互斥的：
+目前主流框架有四种，它们是 **递进的** ，而非互斥的（分别源自 [CoT](https://arxiv.org/abs/2201.11903)、[ReAct](https://arxiv.org/abs/2210.03629)、[Reflexion](https://arxiv.org/abs/2303.11366) 三篇论文，ToT 见 [Tree of Thoughts](https://arxiv.org/abs/2305.10601)）：
 
 **CoT  
 思维链**
@@ -1060,6 +1062,33 @@ flowchart TD
 - **第7章** 「Agent 的记忆系统」—— 记忆如何与思维框架配合，上下文压缩与反思机制
 
 如果你是第一次接触这些概念，现在只需记住： **CoT 学推理，ReAct 加行动，ToT 加探索，Reflection 加审查** 。具体怎么用，后面会一步步带你实践。
+
+📊 本章知识图谱
+
+整章的骨架是一条"零件 → 组装"的线：
+
+- **1.1 Token** ：模型怎么看文本、怎么计费、上下文窗口与缓存（ *度量* ）
+- **1.2 Transformer** ：Attention 为什么取代 RNN（ *架构* ）
+- **1.3 训练流程** ：预训练 → SFT → RLHF（ *能力从哪来* ）
+- **1.4 Prompt** ：System / User Prompt 与六种技巧（ *怎么下指令* ）
+- **1.5 Embedding** ：稠密 / 稀疏向量与 RAG 的基础（ *怎么找知识* ）
+- **1.6 Function Calling** ：从"会说"到"会做"（ *怎么行动* ）
+- **1.7 开源 vs 闭源** ：成本、隐私、可控性的权衡（ *怎么选模型* ）
+- **1.8 思维框架** ：CoT → ReAct → ToT → Reflection（ *怎么思考* ）
+
+🗺️ 系列与关联笔记
+
+- **本篇所属系列**（小傅哥「AI Agent 智能体」）：
+  - **第1章 大模型与 Agent 基础概念（本篇）**
+  - 第2章 [什么是 AI Agent](./第2章-什么是AIAgent.md) — 把本章的零件组装成 Agent
+  - 第3章 [你的第一个 Agent：天气查询助手](./第3章-你的第一个Agent-天气查询助手.md) — Function Calling 的完整实战
+  - 第4章 [提示词工程：与 LLM 沟通的语言](./第4章-提示词工程-与LLM沟通的语言.md) — 把 1.4 的 Prompt 讲透
+- **站内延伸阅读**：
+  - Attention 与架构演进 → [从 Seq2Seq、Attention 到 Transformer](./Seq2Seq-Attention-Transformer-NLP-架构演进.md)
+  - 神经网络与 RNN 基础 → [BP 神经网络](./BP-神经网络.md)、[RNN、LSTM 与 GRU](./RNN-LSTM-GRU-从记忆到门控机制.md)
+  - 向量检索与语义匹配 → [什么是向量数据库](./什么是向量数据库.md)、[词袋法与 TF-IDF](./词袋法与TF-IDF.md)
+  - ReAct 与推理模式 → [ReAct 详解：让 Agent 学会思考](./ReAct-详解.md)
+  - 结构化输出解析 → [LLM 调用结果解析](./LLM调用结果解析.md)
 
 📋 八股总结 — 面试高频考点
 
