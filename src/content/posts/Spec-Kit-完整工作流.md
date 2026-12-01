@@ -36,22 +36,21 @@ specify version
 
 这个只需要安装一次。后续更新：
 ```PowerShell
-uv tool install --force specify-cli
-
 # 1. 检查 CLI 版本
 specify version
 
-# 2. 查看项目已安装的集成
+# 2. 查看有没有新版本
+specify self check
+
+# 3. 指令一键更新
+specify self upgrade
+
+# 先查看当前安装了哪些集成
 specify integration status
 
-# 3. 更新 Codex 对应的 Skills
-specify integration upgrade codex
-
-# 4. 如果还用了 Claude Code
+# 然后逐个升级（以 claude 和 codex 为例）
 specify integration upgrade claude
-
-# 5. 如果安装过 Spec Kit 扩展
-specify extension update
+specify integration upgrade codex
 ```
 
 关于 `uv tool`、工具目录和缓存管理，可参考 [uv 常用指令](./uv-常用指令.md)。
@@ -73,7 +72,13 @@ specify init --here --force
 如果你确定使用某个 AI 编程工具，也可以直接指定，例如：
 
 ```powershell
-specify init --here --force --integration codex
+# 第一次初始化.specify/
+specify init --here --force --integration claude
+
+# 后续添加工具
+specify integration install codex
+# 删除工具
+specify integration uninstall none
 ```
 
 只是在软件里使用，没有安装对应的cli，会报错，需要使用--ignore-agent-tools：
