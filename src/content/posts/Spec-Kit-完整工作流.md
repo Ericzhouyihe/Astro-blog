@@ -79,6 +79,9 @@ specify init --here --force --integration claude
 specify integration install codex
 # 删除工具
 specify integration uninstall none
+
+# 更新对应的skill
+specify integration upgrade codex --force
 ```
 
 只是在软件里使用，没有安装对应的cli，会报错，需要使用--ignore-agent-tools：
