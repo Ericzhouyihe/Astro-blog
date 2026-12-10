@@ -58,7 +58,7 @@ export function remarkPostLinks(options = {}) {
 			const projectRelativePath = decodedPath.replace(/^\/+/, "");
 			let targetPath;
 			if (/^src\/content\/posts\//i.test(projectRelativePath)) {
-				targetPath = path.resolve(projectRoot, projectRelativePath);
+				targetPath = path.resolve(postsDirectory, projectRelativePath.slice("src/content/posts/".length));
 			} else if (file.path) {
 				targetPath = path.resolve(path.dirname(file.path), decodedPath);
 			} else {

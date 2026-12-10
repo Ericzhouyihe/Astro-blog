@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+import config from "@/config";
+
+type Props = { post: CollectionEntry<"posts"> };
+const { post } = Astro.props;
+const author = post.data.author ?? config.site.author;
+---
+
+<p class="text-muted-foreground my-6 text-sm leading-relaxed">
+  除另有注明外，本文由 {author} 撰写，采用
+  <a
+    href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    rel="license"
+    class="hover:text-accent underline decoration-dashed underline-offset-4"
+  >CC BY-NC-SA 4.0</a> 许可。转载或改编请注明作者与出处，仅限非商业使用，并以相同方式共享。
+</p>

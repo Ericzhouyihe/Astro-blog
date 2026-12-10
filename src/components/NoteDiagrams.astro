@@ -1,0 +1,65 @@
+<script>
+  const pending = new WeakSet<HTMLElement>();
+  let nextId = 0;
+
+  async function loadMermaid() {
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      suppressErrorRendering: true,
+      theme: "neutral",
+    });
+    return mermaid;
+  }
+
+  let library: ReturnType<typeof loadMermaid> | undefined;
+  async function renderDiagrams() {
+    const diagrams = document.querySelectorAll<HTMLElement>("#article [data-note-diagram]");
+    for (const diagram of diagrams) {
+      const source = diagram.querySelector(":scope > pre");
+      if (!source || pending.has(diagram) || !diagram.isConnected) continue;
+      pending.add(diagram);
+
+      // Mermaid measures labels in a live DOM element. Give it a separate
+      // container so a syntax error never erases the original preformatted text.
+      const canvas = document.createElement("div");
+      canvas.className = "note-diagram-canvas";
+      diagram.append(canvas);
+      try {
+        const mermaid = await (library ??= loadMermaid());
+        if (!diagram.isConnected) continue;
+        const { svg } = await mermaid.render(`note-diagram-${++nextId}`, source.textContent ?? "", canvas);
+        canvas.innerHTML = svg;
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "查看图表源码";
+        details.append(summary, source);
+        diagram.append(details);
+      } catch {
+        canvas.remove(); // Includes import failures: the source is still readable.
+      }
+    }
+  }
+
+  void renderDiagrams();
+  document.addEventListener("astro:page-load", renderDiagrams);
+</script>
+
+<style is:global>
+  .note-diagram-canvas {
+    overflow-x: auto;
+    background: white;
+    color: #1f2937;
+    border-radius: 0.375rem;
+  }
+  .note-diagram-canvas svg {
+    display: block;
+    margin-inline: auto;
+  }
+  [data-note-diagram] > details > summary {
+    cursor: pointer;
+    margin-block: 0.5rem;
+    font-size: 0.875rem;
+  }
+</style>

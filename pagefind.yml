@@ -1,6 +1,4 @@
+# 不索引公式的 MathML 和可视化两套文本，避免搜索摘要出现重复内容。
 exclude_selectors:
   - "span.katex"
   - "span.katex-display"
-  - "[data-pagefind-ignore]"
-  - ".search-panel"
-  - "#search-panel"

@@ -1,19 +1,20 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { after, test } from "node:test";
 import { remarkPostLinks } from "./remark-post-links.mjs";
 
-const sourcePath = fileURLToPath(
-	new URL(
-		"../content/posts/RNN、LSTM 与 GRU：从记忆到门控机制.md",
-		import.meta.url,
-	),
-);
+const postsDirectory = mkdtempSync(path.join(tmpdir(), "post-link-test-"));
+const sourcePath = path.join(postsDirectory, "RNN、LSTM 与 GRU：从记忆到门控机制.md");
+writeFileSync(sourcePath, "");
+writeFileSync(path.join(postsDirectory, "RNN 结构详解.md"), "");
+after(() => rmSync(postsDirectory, { recursive: true, force: true }));
 
 function transformLink(url) {
 	const link = { type: "link", url, children: [] };
 	const tree = { type: "root", children: [link] };
-	remarkPostLinks({ base: "/Astro-blog" })(tree, { path: sourcePath });
+	remarkPostLinks({ base: "/Astro-blog", postsDirectory })(tree, { path: sourcePath });
 	return link.url;
 }
 

@@ -1,4 +1,5 @@
 .claude
+/.zcode/
 .obsidian
 .claudian
 # Copilot for Obsidian: plugin cache, installed skills and chat history
@@ -25,4 +26,3 @@ bun.lockb
 yarn.lock
 .idea
 *.iml
-.pnpm-store
