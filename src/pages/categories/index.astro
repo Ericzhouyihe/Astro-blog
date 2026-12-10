@@ -1,0 +1,24 @@
+---
+import { getCollection } from "astro:content";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import CategoryGrid from "@/components/CategoryGrid.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import Main from "@/components/Main.astro";
+import config from "@/config";
+import { useTranslations } from "@/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { getCategories } from "@/utils/getCategories";
+
+const categories = getCategories(await getCollection("posts"));
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={`${t.nav.categories} | ${config.site.title}`} description={t.pages.categoriesDesc}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={t.nav.categories} pageDesc={t.pages.categoriesDesc}>
+    <CategoryGrid {categories} />
+  </Main>
+  <Footer />
+</Layout>

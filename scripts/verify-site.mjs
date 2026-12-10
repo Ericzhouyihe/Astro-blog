@@ -4,6 +4,8 @@ import { globSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { slug } from "github-slugger";
+import { parseFrontmatter } from "@astrojs/markdown-remark";
+import { verifyBrowsing } from "./verify-browsing.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const posts = path.join(root, "src/content/posts");
@@ -42,16 +44,23 @@ function verify() {
     return rel;
   };
 
+  const localRoute = (href, from) => {
+    if (!href) return null;
+    const rel = localPath(new URL(href, new URL(from || ".", site)));
+    return rel && rel.replace(/\/?$/, "/");
+  };
+
   // Only vault-root notes publish; don't count blank Obsidian notes or templates.
   const notes = new Map();
   for (const name of readdirSync(posts)) {
     if (!/\.mdx?$/i.test(name) || /^(?:[._]|Untitled|未命名)/.test(name)) continue;
     const source = text(path.join(posts, name));
-    const fm = source.trimStart().match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] || "";
-    if (/^(?:(?:draft|private):[ \t]*true|(?:publish|published):[ \t]*false)\s*$/m.test(fm)) continue;
-    const id = fm.match(/^slug:[ \t]*["']?([^\s"'#]+)["']?[ \t]*$/m)?.[1] || slug(name.replace(/\.mdx?$/i, ""));
+    const { frontmatter: data } = parseFrontmatter(source);
+    if (data.draft || (data.private != null && ![false, "false"].includes(data.private)) ||
+        ("publish" in data && ![true, "true"].includes(data.publish)) || data.published === false) continue;
+    const id = data.slug || slug(name.replace(/\.mdx?$/i, ""));
     check(!notes.has(id), `Duplicate note slug: ${id}`);
-    notes.set(id, { name, source });
+    notes.set(id, { name, source, data });
   }
   for (const sample of ["BP-神经网络", "第1章-大模型与Agent基础概念"]) check(notes.has(slug(sample)), `Missing sample note: ${sample}`);
   for (const file of globSync("posts/**/index.html", { cwd: dist })) {
@@ -60,11 +69,19 @@ function verify() {
     check(!id || /^\d+$/.test(id) || notes.has(id), `Unexpected post: ${file}`);
   }
   const imageCount = { local: 0, external: 0 };
-  for (const [id, { name, source }] of notes) {
+  for (const [id, note] of notes) {
+    const { name, source } = note;
     const route = `posts/${id}/`, html = page(route);
     if (!html) continue;
-    const body = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)?.[1];
+    const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
+    const body = article?.[1];
     if (!body) { errors.add(`${name}: missing article body`); continue; }
+    // Ignore links inside the Markdown body when checking template navigation.
+    const before = html.slice(0, article.index).split(/<main\b/i).pop();
+    const after = html.slice(article.index + article[0].length).split(/<\/main>/i)[0];
+    note.categories = tags(before, "a").map(a => localRoute(attr(a, "href"), route)).filter(r => r?.startsWith("categories/") && r !== "categories/");
+    note.neighbors = tags(after, "a").filter(a => /^(prev|next)$/.test(attr(a, "rel")))
+      .map(a => [attr(a, "rel"), localRoute(attr(a, "href"), route)]);
     const url = new URL(route, site);
     // Downgrade only a reference present in the note AND already missing beside
     // its source. A missing optimized file or wrong base is a build failure.
@@ -115,12 +132,15 @@ function verify() {
   for (const file of ["pagefind.js", "pagefind-entry.json"]) check(isFile(path.join(dist, "pagefind", file)), `Missing pagefind/${file}`);
 
   const series = page("series");
+  const chapterNeighbors = new Map();
   for (const [section, pattern] of [["python", /^p(\d+)-/i], ["agent", /^第(\d+)章-/]]) {
     const expected = [...notes].filter(([, n]) => pattern.test(n.name)).sort(([, a], [, b]) => +a.name.match(pattern)[1] - +b.name.match(pattern)[1]).map(([id]) => `posts/${id}/`);
     const block = [...series.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi)].find(m => attr(`<section${m[1]}>`, "aria-labelledby") === section);
     const actual = tags(block?.[2] || "", "a").map(t => localPath(new URL(attr(t, "href"), new URL("series/", site))));
     check(expected.length && JSON.stringify(actual) === JSON.stringify(expected), `Series ${section}: missing, unexpected or out-of-order chapters`);
+    expected.forEach((route, i) => chapterNeighbors.set(route, [expected[i - 1], expected[i + 1]]));
   }
+  verifyBrowsing({ page, home, notes, chapterNeighbors, localRoute, attr, check });
   for (const msg of legacy) console.warn(`[legacy source] ${msg}`);
   console.log(`${site.href}: ${notes.size} notes; ${imageCount.local} local article images; ${imageCount.external} off-site images not fetched; ${legacy.size} legacy warnings.`);
 }

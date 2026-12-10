@@ -1,28 +1,31 @@
 import type { CollectionEntry } from "astro:content";
+import config from "@/config";
 import { postFilter } from "./postFilter";
 import { slugifyStr } from "./slugify";
 
-type Tag = {
-  tag: string;
-  tagName: string;
-};
+type Post = CollectionEntry<"posts">;
+type TagGroup = { tag: string; tagName: string; posts: Post[] };
 
-/**
- * Builds a de-duplicated, sorted tag list from posts.
- *
- * - Drafts and scheduled posts are excluded via `postFilter()`
- * - `tag` is the slug used in URLs; `tagName` is the original label for display
- * - Uniqueness is based on the slug (so differently-cased labels collapse)
- */
-export function getUniqueTags(posts: CollectionEntry<"posts">[]) {
-  const tags: Tag[] = posts
-    .filter(postFilter)
-    .flatMap(post => post.data.tags)
-    .map(tag => ({ tag: slugifyStr(tag), tagName: tag }))
-    .filter(
-      (value, index, self) =>
-        self.findIndex(tag => tag.tag === value.tag) === index
-    )
-    .sort((tagA, tagB) => tagA.tag.localeCompare(tagB.tag));
-  return tags;
+/** Group eligible posts by their existing tag URLs, keeping the first label for display. */
+export function getUniqueTags(posts: Post[]) {
+  const groups = new Map<string, TagGroup>();
+  for (const post of posts.filter(postFilter)) {
+    const seen = new Set<string>();
+    for (const label of post.data.tags) {
+      const tagName = label.trim();
+      const tag = slugifyStr(label);
+      if (!tagName || !tag || seen.has(tag)) continue;
+      seen.add(tag);
+
+      const group = groups.get(tag);
+      if (group) group.posts.push(post);
+      else groups.set(tag, { tag, tagName, posts: [post] });
+    }
+  }
+
+  const byName = new Intl.Collator(config.site.lang);
+  return Array.from(groups.values(), group => ({
+    ...group,
+    count: group.posts.length,
+  })).sort((a, b) => b.count - a.count || byName.compare(a.tagName, b.tagName));
 }

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import type { GetStaticPathsOptions } from "astro";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
@@ -10,29 +11,21 @@ import Footer from "@/components/Footer.astro";
 import Pagination from "@/components/Pagination.astro";
 import { getUniqueTags } from "@/utils/getUniqueTags";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { slugifyAll } from "@/utils/slugify";
 import { tplStr, useTranslations } from "@/i18n";
 import config from "@/config";
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
-  const tags = getUniqueTags(posts);
-
-  return tags.flatMap(({ tag, tagName }) => {
-    const tagPosts = getSortedPosts(
-      posts.filter(({ data }) => slugifyAll(data.tags).includes(tag))
-    );
-
-    return paginate(tagPosts, {
+  const tags = getUniqueTags(await getCollection("posts"));
+  return tags.flatMap(({ tag, tagName, posts }) =>
+    paginate(getSortedPosts(posts), {
       params: { tag },
       props: { tagName },
       pageSize: config.posts.perPage,
-    });
-  });
+    })
+  );
 }
 
 const { page, tagName } = Astro.props;
-
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
@@ -40,12 +33,18 @@ const t = useTranslations(locale);
 <Layout title={`${t.pages.tagTitle}: ${tagName} | ${config.site.title}`}>
   <Header />
 
-  <Breadcrumb />
+  <Breadcrumb groupLabel={tagName} />
 
   <Main
     pageTitle={`${t.pages.tagTitle}: ${tagName}`}
-    pageDesc={tplStr(t.pages.tagDesc, { tag: tagName })}
+    pageDesc={tplStr(t.pages.tagCountDesc, { tag: tagName, count: page.total })}
   >
+    <a
+      href={getRelativeLocaleUrl(locale, "tags/")}
+      class="inline-flex items-center gap-1 text-sm underline decoration-dashed underline-offset-4 hover:text-accent"
+    >
+      <span aria-hidden="true">←</span> {t.pages.allTags}
+    </a>
     <ul>
       {page.data.map(data => <Card {...data} />)}
     </ul>

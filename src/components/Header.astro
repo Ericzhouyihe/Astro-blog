@@ -2,8 +2,8 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconUnderline from "@/assets/icons/IconUnderline.svg";
 import IconMenuDeep from "@/assets/icons/IconMenuDeep.svg";
-import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
+import IconArchive from "@/assets/icons/IconArchive.svg";
 import IconSearch from "@/assets/icons/IconSearch.svg";
 import IconMoon from "@/assets/icons/IconMoon.svg";
 import IconX from "@/assets/icons/IconX.svg";
@@ -27,11 +27,7 @@ const pathWithoutTrailingSlash =
 
 const currentPath = stripLocale(pathWithoutTrailingSlash, locale);
 
-const isActive = (path: string) => {
-  const currentPathArray = currentPath.split("/").filter(p => p.trim());
-  const pathArray = path.split("/").filter(p => p.trim());
-  return currentPath === path || currentPathArray[0] === pathArray[0];
-};
+const isActive = (path: string) => currentPath === path || currentPath.startsWith(`${path}/`);
 ---
 
 <a
@@ -74,62 +70,32 @@ const isActive = (path: string) => {
         id="menu-items"
         class="[&>li>a]:hover:text-accent mt-4 hidden w-44 grid-cols-2 place-content-center gap-2 sm:mt-0 sm:flex sm:w-auto sm:gap-x-5 sm:gap-y-0 sm:[&>li]:h-8 [&>li>a]:block [&>li>a]:px-4 [&>li>a]:py-3 [&>li>a]:text-center [&>li>a]:font-medium sm:[&>li>a]:px-2 sm:[&>li>a]:py-1"
       >
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "posts")}
-            class:list={{ "active-nav": isActive("/posts") }}
-          >
-            {t.nav.posts}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "series")}
-            class:list={{ "active-nav": isActive("/series") }}
-          >
-            {t.nav.series}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "tags")}
-            class:list={{ "active-nav": isActive("/tags") }}
-          >
-            {t.nav.tags}
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
-            href={getRelativeLocaleUrl(locale, "about")}
-            class:list={{ "active-nav": isActive("/about") }}
-          >
-            {t.nav.about}
-          </a>
-        </li>
-        {
-          features.showArchives && (
-            <li class="col-span-2">
-              <LinkButton
-                href={getRelativeLocaleUrl(locale, "archives")}
-                class:list={[
-                  "focus-outline flex size-full justify-center p-3 sm:relative sm:size-8 sm:p-0",
-                  { "active-nav": isActive("/archives") },
-                ]}
-                title={t.nav.archives}
-                aria-label={t.nav.archives}
-              >
-                <IconArchive class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
-                <span class="sm:sr-only">{t.nav.archives}</span>
-                {isActive("/archives") && (
-                  <IconUnderline
-                    aria-hidden="true"
-                    class="scale-125 max-sm:hidden sm:absolute sm:bottom-0 sm:w-6"
-                  />
-                )}
-              </LinkButton>
-            </li>
-          )
-        }
+        {(["categories", "series", "tags", "about"] as const).map(section => (
+          <li class="col-span-2">
+            <a
+              href={getRelativeLocaleUrl(locale, section)}
+              class:list={{ "active-nav": isActive(`/${section}`) }}
+              aria-current={isActive(`/${section}`) ? (currentPath === `/${section}` ? "page" : "location") : undefined}
+            >
+              {t.nav[section]}
+            </a>
+          </li>
+        ))}
+        {features.showArchives && (
+          <li class="col-span-2">
+            <LinkButton
+              href={getRelativeLocaleUrl(locale, "archives")}
+              class:list={["focus-outline relative sm:size-8", { "active-nav": isActive("/archives") }]}
+              title={t.nav.archives}
+              aria-label={t.nav.archives}
+              aria-current={isActive("/archives") ? "page" : undefined}
+            >
+              <IconArchive aria-hidden="true" class="hidden sm:absolute sm:top-1/2 sm:left-1/2 sm:block sm:size-6 sm:-translate-x-1/2 sm:-translate-y-1/2" />
+              <span class="sm:sr-only">{t.nav.archives}</span>
+              {isActive("/archives") && <IconUnderline aria-hidden="true" class="absolute bottom-0 left-1 w-6 scale-125 max-sm:hidden" />}
+            </LinkButton>
+          </li>
+        )}
         {
           features.search !== false && (
             <li class="col-span-1 flex items-center justify-center">

@@ -13,7 +13,7 @@ export default defineAstroPaperConfig({
     lang: "zh-CN",
     timezone: "Asia/Shanghai",
   },
-  posts: { perPage: 12, perIndex: 8 },
+  posts: { perPage: 12, perIndex: 5 },
   features: {
     lightAndDarkMode: true,
     dynamicOgImage: false,

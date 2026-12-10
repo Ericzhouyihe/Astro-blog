@@ -2,6 +2,7 @@ export interface UIStrings {
   nav: {
     home: string;
     posts: string;
+    categories: string;
     series: string;
     tags: string;
     about: string;
@@ -21,6 +22,8 @@ export interface UIStrings {
     goBack: string;
     editPage: string;
     previousPost: string;
+    previousChapter: string;
+    nextChapter: string;
     nextPost: string;
     copy: string;
     copied: string;
@@ -37,6 +40,7 @@ export interface UIStrings {
     socialLinks: string;
     featured: string;
     recentPosts: string;
+    archiveLink: string;
     allPosts: string;
     rss: string;
   };
@@ -48,6 +52,12 @@ export interface UIStrings {
     tagTitle: string;
     tagDesc: string;
 
+    allTags: string;
+    tagCountDesc: string;
+    noteCount: string;
+    allCategories: string;
+    categoriesDesc: string;
+    categoryCountDesc: string;
     tagsTitle: string;
     tagsDesc: string;
 
