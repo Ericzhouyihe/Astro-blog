@@ -1,13 +1,7 @@
 ---
 title: "第6章 ReAct：让 Agent 学会思考"
 published: 2026-11-28
-tags:
-  - Agent
-  - ReAct
-  - ReWOO
-  - Reflexion
-  - 推理模式
-  - 面试题
+tags: [Agent, ReAct, ReWOO, Reflexion, 推理模式, 面试题]
 category: Python 与 AI 应用开发
 description: "ReAct 的 Thought→Action→Observation 循环与 Prompt 模板，以及 ReWOO、LLM Compiler、Reflexion、Structured Output、上下文压缩、生产级主循环与子代理等进阶模式。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

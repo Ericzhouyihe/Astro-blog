@@ -1,13 +1,7 @@
 ---
 title: "第16章 Skills：工具的组合与复用"
 published: 2026-12-10
-tags:
-  - Agent
-  - Skills
-  - 工具复用
-  - 懒加载
-  - 权限控制
-  - 面试题
+tags: [Agent, Skills, 工具复用, 懒加载, 权限控制, 面试题]
 category: Python 与 AI 应用开发
 description: "从工具到技能：Skills 的三层结构与元数据/工具/知识划分、触发词匹配与懒加载、复合 Skill 编排、版本迭代，以及五层权限与安全执行。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

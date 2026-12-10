@@ -1,12 +1,7 @@
 ---
 title: 第3章 你的第一个 Agent 天气查询助手
 published: 2026-11-28
-tags:
-  - Agent
-  - Function-Calling
-  - LLM
-  - 大模型应用
-  - 面试题
+tags: [Agent, Function-Calling, LLM, 大模型应用, 面试题]
 category: Python 与 AI 应用开发
 description: 用 50 行代码手写第一个天气查询 Agent：工具定义与 Schema、Agent 循环、多轮对话、异常重试与降级、多工具协作、调用链成本分析，以及 Agent 的适用边界。
 url: https://ai-agent-guide.xiaofuge.cn/

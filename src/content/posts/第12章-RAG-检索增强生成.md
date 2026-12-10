@@ -1,14 +1,7 @@
 ---
 title: "第12章 RAG：检索增强生成"
 published: 2026-12-01
-tags:
-  - Agent
-  - RAG
-  - 向量数据库
-  - Embedding
-  - GraphRAG
-  - HNSW
-  - 面试题
+tags: [Agent, RAG, 向量数据库, Embedding, GraphRAG, HNSW, 面试题]
 category: Python 与 AI 应用开发
 description: "从向量检索到生产级 RAG：五阶段完整流程、混合检索与重排序、Query 改写/HyDE/父子分块、Agentic RAG 与 GraphRAG、tree-sitter 代码分块、HNSW 索引、Token 预算管理、SQLite 嵌入式方案、MCP 集成与 Deep Research。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

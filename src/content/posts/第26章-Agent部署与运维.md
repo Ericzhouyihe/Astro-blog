@@ -1,14 +1,7 @@
 ---
 title: "第26章 Agent 部署与运维"
 published: 2026-12-10
-tags:
-  - Agent
-  - 部署
-  - 运维
-  - CI-CD
-  - 监控
-  - 灰度
-  - 面试题
+tags: [Agent, 部署, 运维, CI-CD, 监控, 灰度, 面试题]
 category: Python 与 AI 应用开发
 description: "Agent 部署与运维：生产级部署架构、K8s 多副本与滚动更新、CI/CD 流水线、灰度发布策略、指标监控、告警与 Trace 观测。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

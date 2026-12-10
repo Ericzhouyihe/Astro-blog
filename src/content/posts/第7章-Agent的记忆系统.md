@@ -1,13 +1,7 @@
 ---
 title: "第7章 Agent 的记忆系统"
 published: 2026-11-28
-tags:
-  - Agent
-  - LLM
-  - 记忆系统
-  - RAG
-  - 上下文工程
-  - 面试题
+tags: [Agent, LLM, 记忆系统, RAG, 上下文工程, 面试题]
 category: Python 与 AI 应用开发
 description: "Agent 的三层记忆架构、短期记忆管理策略、长期记忆的向量数据库实现、上下文压缩实战、反思与情景记忆、记忆治理，以及 Mem0/Zep/Letta 等记忆框架对比。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

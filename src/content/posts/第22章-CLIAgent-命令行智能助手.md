@@ -1,13 +1,7 @@
 ---
 title: "第22章 CLI Agent：命令行智能助手"
 published: 2026-12-10
-tags:
-  - Agent
-  - CLI-Agent
-  - NL2Shell
-  - 沙箱
-  - 上下文管理
-  - 面试题
+tags: [Agent, CLI-Agent, NL2Shell, 沙箱, 上下文管理, 面试题]
 category: Python 与 AI 应用开发
 description: "CLI Agent 综合实战：输入解析与意图路由、NL2Shell 命令生成、安全沙箱与分级拦截、执行结果格式化、错误自愈，以及 OpenClaw/Claude Code/Aider 对比。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

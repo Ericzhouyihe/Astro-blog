@@ -1,13 +1,7 @@
 ---
 title: "第19章 LangGraph 与状态机"
 published: 2026-12-10
-tags:
-  - Agent
-  - LangGraph
-  - 状态机
-  - Human-in-the-Loop
-  - 工作流
-  - 面试题
+tags: [Agent, LangGraph, 状态机, Human-in-the-Loop, 工作流, 面试题]
 category: Python 与 AI 应用开发
 description: "LangGraph 与状态机：State/Node/Edge 核心概念、用图构建 ReAct Agent、条件边与循环、Checkpoint 与 Human-in-the-Loop、主流框架控制力对比。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

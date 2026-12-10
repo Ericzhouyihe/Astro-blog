@@ -1,15 +1,7 @@
 ---
 title: 第1章 大模型与 Agent 基础概念
 published: 2026-11-26
-tags:
-  - Agent
-  - LLM
-  - Prompt
-  - Embedding
-  - Transformer
-  - RAG
-  - Function-Calling
-  - 面试题
+tags: [Agent, LLM, Prompt, Embedding, Transformer, RAG, Function-Calling, 面试题]
 category: Python 与 AI 应用开发
 description: 29章渐进式可视化教程，动画拆解 AI Agent 核心概念。覆盖 LLM、LangGraph、MCP、ReAct、记忆系统、RAG、Function Calling 等，配套 508 道面试题和在线考试，助你面试通关。
 url: https://ai-agent-guide.xiaofuge.cn/

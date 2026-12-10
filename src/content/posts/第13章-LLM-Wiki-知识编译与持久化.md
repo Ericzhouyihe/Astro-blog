@@ -1,13 +1,7 @@
 ---
 title: "第13章 LLM-Wiki：知识编译与持久化"
 published: 2026-12-01
-tags:
-  - Agent
-  - LLM-Wiki
-  - AGENTS.md
-  - 知识库
-  - 知识图谱
-  - 面试题
+tags: [Agent, LLM-Wiki, AGENTS.md, 知识库, 知识图谱, 面试题]
 category: Python 与 AI 应用开发
 description: "从 Karpathy 方法论到工业级实现：Raw Sources → Wiki → Schema 三层架构、AGENTS.md/CLAUDE.md/SOUL.md 三份知识文件、两步思维链摄入、四信号知识图谱与 Louvain 社区检测、多阶段检索管线、级联删除与知识库安全。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

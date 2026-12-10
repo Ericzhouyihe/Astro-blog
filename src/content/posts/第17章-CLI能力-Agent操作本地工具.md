@@ -1,13 +1,7 @@
 ---
 title: "第17章 CLI 能力：Agent 操作本地工具"
 published: 2026-12-10
-tags:
-  - Agent
-  - CLI
-  - 命令行
-  - 工具调度
-  - 安全沙箱
-  - 面试题
+tags: [Agent, CLI, 命令行, 工具调度, 安全沙箱, 面试题]
 category: Python 与 AI 应用开发
 description: "让 Agent 操作本地工具：CLI 能力三层架构、工具 Schema 注册与统一调度器、自然语言转命令、分级安全校验与沙箱执行、错误自愈机制。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

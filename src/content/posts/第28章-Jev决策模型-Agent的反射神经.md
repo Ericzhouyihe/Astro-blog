@@ -1,13 +1,7 @@
 ---
 title: "第28章 Jev 决策模型：Agent 的\"反射神经\""
 published: 2026-12-10
-tags:
-  - Agent
-  - Jev
-  - 决策模型
-  - System-1
-  - RLCD
-  - 面试题
+tags: [Agent, Jev, 决策模型, System-1, RLCD, 面试题]
 category: Python 与 AI 应用开发
 description: "Jev 决策模型：不生成只判断的 System One 决策层、跳过自回归的隐状态打分、RLCD 校准训练、与 LLM/代码执行层的快慢分工。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

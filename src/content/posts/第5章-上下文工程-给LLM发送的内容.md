@@ -1,11 +1,7 @@
 ---
 title: "第5章 上下文工程：给 LLM 发送的内容"
 published: 2026-11-28
-tags:
-  - Agent
-  - LLM
-  - 上下文工程
-  - 面试题
+tags: [Agent, LLM, 上下文工程, 面试题]
 category: Python 与 AI 应用开发
 description: "上下文工程：五种消息裁剪策略、消息优先级裁剪、混合裁剪方案、上下文工程与记忆系统的关系，以及 Claude Code 的三级压缩链。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

@@ -1,13 +1,7 @@
 ---
 title: "第9章 Agent 运行时：Loop 引擎与沙箱"
 published: 2026-12-01
-tags:
-  - Agent
-  - Runtime
-  - Agent-Loop
-  - Sandbox
-  - 沙箱隔离
-  - 面试题
+tags: [Agent, Runtime, Agent-Loop, Sandbox, 沙箱隔离, 面试题]
 category: Python 与 AI 应用开发
 description: "Agent 的三层嵌套架构：感知→推理→规划→执行→观察→评估的六步执行循环、Runtime 五层架构与工具注册、进程/容器/微虚拟机/云沙箱隔离方案，以及 Claude Code 三层纵深防御的工业级沙箱实践。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

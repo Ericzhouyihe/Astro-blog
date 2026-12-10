@@ -1,13 +1,7 @@
 ---
 title: "第11章 工业级 Harness 解剖：deepseek-harness-java"
 published: 2026-12-01
-tags:
-  - Agent
-  - Harness
-  - DDD
-  - 事件溯源
-  - Java
-  - 面试题
+tags: [Agent, Harness, DDD, 事件溯源, Java, 面试题]
 category: Python 与 AI 应用开发
 description: "拆解一个 878 个类的 Java Agent 运行时：DDD 六边形架构与组合根、事件溯源会话模型、Inbox 驱动的 turn/step 双层循环、审批门禁与危险命令守卫、ArchUnit 架构测试，以及生产级稳定性机制。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

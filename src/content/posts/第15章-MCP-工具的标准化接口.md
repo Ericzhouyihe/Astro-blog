@@ -1,13 +1,7 @@
 ---
 title: "第15章 MCP：工具的标准化接口"
 published: 2026-12-10
-tags:
-  - Agent
-  - MCP
-  - JSON-RPC
-  - 协议
-  - 工具
-  - 面试题
+tags: [Agent, MCP, JSON-RPC, 协议, 工具, 面试题]
 category: Python 与 AI 应用开发
 description: "MCP 的完整解剖：为什么需要 MCP、Client/Host/Server 架构、JSON-RPC 2.0 与传输层演进、协议握手、Tools/Resources/Prompts 三大能力、认证授权与生态治理。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

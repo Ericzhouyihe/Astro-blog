@@ -1,12 +1,7 @@
 ---
 title: 第2章 什么是 AI Agent
 published: 2026-11-28
-tags:
-  - Agent
-  - LLM
-  - 意图识别
-  - 任务规划
-  - 大模型应用
+tags: [Agent, LLM, 意图识别, 任务规划, 大模型应用]
 category: Python 与 AI 应用开发
 description: 从 ChatBot 到 Agent 的范式跃迁：四大核心模块、感知-决策-行动-观察闭环、8 步执行链路、意图识别与任务分类、执行调度，以及操作可逆性与授权范围。
 url: https://ai-agent-guide.xiaofuge.cn/

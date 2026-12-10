@@ -1,12 +1,7 @@
 ---
 title: "第24章 Agent 评估与可观测性"
 published: 2026-12-10
-tags:
-  - Agent
-  - 评估
-  - 可观测性
-  - LangSmith
-  - 面试题
+tags: [Agent, 评估, 可观测性, LangSmith, 面试题]
 category: Python 与 AI 应用开发
 description: "Agent 评估与可观测性：六个评估维度、四种评估方法、数据集与实验管理、Trace 追踪、指标监控与生产告警体系。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

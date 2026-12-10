@@ -1,13 +1,7 @@
 ---
 title: "第25章 Agent 安全与防护"
 published: 2026-12-10
-tags:
-  - Agent
-  - 安全
-  - Prompt注入
-  - 权限控制
-  - 纵深防御
-  - 面试题
+tags: [Agent, 安全, Prompt注入, 权限控制, 纵深防御, 面试题]
 category: Python 与 AI 应用开发
 description: "Agent 安全与防护：Prompt 注入攻击与防御、指令隔离、最小权限与工具白名单、沙箱执行、输出审查，以及五层纵深防御体系。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

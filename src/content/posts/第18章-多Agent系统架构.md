@@ -1,13 +1,7 @@
 ---
 title: "第18章 多 Agent 系统架构"
 published: 2026-12-10
-tags:
-  - Agent
-  - 多Agent
-  - 协作模式
-  - A2A
-  - 编排
-  - 面试题
+tags: [Agent, 多Agent, 协作模式, A2A, 编排, 面试题]
 category: Python 与 AI 应用开发
 description: "多 Agent 系统架构：单 Agent 瓶颈、四种经典协作模式、编排者-执行者、Agent 间通信与 A2A 协议、任务状态机、生产级编排实践。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

@@ -1,12 +1,7 @@
 ---
 title: "第14章 Function Calling 与工具设计"
 published: 2026-12-10
-tags:
-  - Agent
-  - Function-Calling
-  - 工具设计
-  - LLM
-  - 面试题
+tags: [Agent, Function-Calling, 工具设计, LLM, 面试题]
 category: Python 与 AI 应用开发
 description: "从工具调用的三代演进到工具设计体系：Function Calling 原理、Pydantic 参数校验、Tool RAG 工具检索、并发安全与串行排队、错误处理，以及五层 Bash 安全校验。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

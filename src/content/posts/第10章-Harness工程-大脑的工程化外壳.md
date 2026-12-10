@@ -1,12 +1,7 @@
 ---
 title: "第10章 Harness 工程：大脑的工程化外壳"
 published: 2026-12-01
-tags:
-  - Agent
-  - Harness
-  - Context-Engineering
-  - Claude-Code
-  - 面试题
+tags: [Agent, Harness, Context-Engineering, Claude-Code, 面试题]
 category: Python 与 AI 应用开发
 description: "变量是 Harness 不是 Model：从 Prompt 到 Context 再到 Harness 的三层范式、Harness 六大组件、从裸模型到完整 Harness 的性能提升实战，以及 Claude Code、Codex、Cursor、Trae、WaLiCode 等代表产品分析。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

@@ -1,12 +1,7 @@
 ---
 title: 第4章 提示词工程：与 LLM 沟通的语言
 published: 2026-11-28
-tags:
-  - 提示词工程
-  - Prompt
-  - PromptOps
-  - LLM
-  - Agent
+tags: [提示词工程, Prompt, PromptOps, LLM, Agent]
 category: Python 与 AI 应用开发
 description: 从"会写 Prompt"到"工程化提示"：提示词的三层结构与六个结构单元、Temperature/Top-K/Top-P 采样参数、C.L.E.A.R 原则与 Few-shot、Jinja2 模板化、PromptOps 版本管理与可观测性。
 url: https://ai-agent-guide.xiaofuge.cn/

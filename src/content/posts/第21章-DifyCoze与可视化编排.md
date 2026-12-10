@@ -1,13 +1,7 @@
 ---
 title: "第21章 Dify、Coze 与可视化编排"
 published: 2026-12-10
-tags:
-  - Agent
-  - Dify
-  - Coze
-  - 低代码
-  - 工作流
-  - 面试题
+tags: [Agent, Dify, Coze, 低代码, 工作流, 面试题]
 category: Python 与 AI 应用开发
 description: "低代码 Agent 构建平台：Dify 的 Chatflow 与知识库编排、Coze 的插件与多端发布、两者的架构差异、适用边界与选型路线。"
 url: "https://ai-agent-guide.xiaofuge.cn/"

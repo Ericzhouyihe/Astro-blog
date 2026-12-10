@@ -1,13 +1,7 @@
 ---
 title: "第20章 主流 Agent 框架对比"
 published: 2026-12-10
-tags:
-  - Agent
-  - AutoGen
-  - CrewAI
-  - Google-ADK
-  - 框架对比
-  - 面试题
+tags: [Agent, AutoGen, CrewAI, Google-ADK, 框架对比, 面试题]
 category: Python 与 AI 应用开发
 description: "主流 Agent 框架对比：AutoGen 对话式协作、CrewAI 角色驱动、Google ADK 编排式开发、OpenAI Agents SDK 分层架构，以及框架选型决策树。"
 url: "https://ai-agent-guide.xiaofuge.cn/"
