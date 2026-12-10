@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import config from "@/config";
 
 export const BLOG_PATH = "src/content/posts";
 
@@ -48,7 +47,7 @@ const posts = defineCollection({
     z.preprocess(
       normalizeNote,
       z.object({
-        author: z.string().default(config.site.author),
+        author: z.string().optional(),
         pubDatetime: noteDate,
         modDatetime: noteDate.optional().nullable(),
         title: z.string().trim().min(1),

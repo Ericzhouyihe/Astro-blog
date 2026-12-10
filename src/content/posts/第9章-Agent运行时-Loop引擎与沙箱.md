@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第9章 Agent 运行时：Loop 引擎与沙箱](https://ai-agent-guide.xiaofuge.cn/#ch09)
 
-## 第9章 Agent 运行时：Loop 引擎与沙箱
-
 从执行循环到安全沙箱——大脑的工程化基础设施
 
 ## 9.1 概述：三层嵌套架构

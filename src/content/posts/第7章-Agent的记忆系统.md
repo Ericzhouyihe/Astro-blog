@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第7章 Agent 的记忆系统](https://ai-agent-guide.xiaofuge.cn/#ch07)
 
-## 第7章 Agent 的记忆系统
-
 让 Agent 拥有短期的专注和长期的经验
 
 📝 先看一个最小记忆例子

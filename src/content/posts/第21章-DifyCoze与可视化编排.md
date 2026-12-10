@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第21章 Dify、Coze 与可视化编排](https://ai-agent-guide.xiaofuge.cn/#ch21)
 
-## 第21章 Dify、Coze 与可视化编排
-
 低代码 Agent 构建平台的两种路线
 
 ## 21.1 代码框架 vs 低代码平台

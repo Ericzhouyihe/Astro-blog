@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第16章 Skills：工具的组合与复用](https://ai-agent-guide.xiaofuge.cn/#ch16)
 
-## 第16章 Skills：工具的组合与复用
-
 第四篇：Agent 的手脚
 
 第11章讲了 Function Calling 工具调用，第12章讲了工具的标准化协议（MCP）。本章讲工具的 **组合**——把多个工具打包成一个"技能"，让 Agent 拥有更高层次的能力。

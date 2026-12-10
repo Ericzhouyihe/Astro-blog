@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第15章 MCP：工具的标准化接口](https://ai-agent-guide.xiaofuge.cn/#ch15)
 
-## 第15章 MCP：工具的标准化接口
-
 Model Context Protocol — Agent 的 USB-C 接口
 
 ## 15.1 为什么需要 MCP？

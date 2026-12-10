@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第18章 多 Agent 系统架构](https://ai-agent-guide.xiaofuge.cn/#ch18)
 
-## 第18章 多 Agent 系统架构
-
 从一个 Agent 到一个 Agent 团队
 
 ## 18.1 单 Agent 的瓶颈

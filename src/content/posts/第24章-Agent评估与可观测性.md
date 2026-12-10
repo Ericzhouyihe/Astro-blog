@@ -13,8 +13,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第24章 Agent 评估与可观测性](https://ai-agent-guide.xiaofuge.cn/#ch24)
 
-## 第24章 Agent 评估与可观测性
-
 第八篇：工程化 — 怎么知道你的 Agent 好不好？
 
 ## 24.1 Agent 评估的挑战

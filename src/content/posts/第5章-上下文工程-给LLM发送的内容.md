@@ -12,8 +12,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第5章 上下文工程：给 LLM 发送的内容](https://ai-agent-guide.xiaofuge.cn/#ch05)
 
-## 第5章 上下文工程：给 LLM 发送的内容
-
 从"塞进去就行"到"精准投放"——Agent 大脑的输入管理
 
 📍 这一章怎么读

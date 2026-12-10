@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第11章 工业级 Harness 解剖：deepseek-harness-java](https://ai-agent-guide.xiaofuge.cn/#ch11)
 
-## 第11章 工业级 Harness 解剖：deepseek-harness-java
-
 把一个 878 个类的 Java Agent 运行时拆开看——教科书没写的生产级设计
 
 ## 11.1 为什么要解剖一个真实工程？

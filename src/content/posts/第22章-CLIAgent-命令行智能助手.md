@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第22章 CLI Agent：命令行智能助手](https://ai-agent-guide.xiaofuge.cn/#ch22)
 
-## 第22章 CLI Agent：命令行智能助手
-
 第七篇：综合实战 — 终端里的智能助手：用自然语言驱动命令行
 
 ## 22.1 CLI Agent 概述

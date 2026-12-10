@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第28章 Jev 决策模型：Agent 的"反射神经"](https://ai-agent-guide.xiaofuge.cn/#ch28)
 
-## 第28章 Jev 决策模型：Agent 的"反射神经"
-
 不写字、只做判断——System One 决策模型与 Agent 的快慢分工
 
 📍 这一章怎么读

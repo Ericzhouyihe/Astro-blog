@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第20章 主流 Agent 框架对比](https://ai-agent-guide.xiaofuge.cn/#ch20)
 
-## 第20章 主流 Agent 框架对比
-
 第六篇：框架与平台
 
 本章系统对比当前主流的 6 大 Agent 框架（LangGraph、AutoGen、CrewAI、Google ADK、Spring AI、OpenAI Agents SDK），涵盖核心架构、代码实战、特色机制、横向对比和迁移路径，助你做出最合适的选型决策。

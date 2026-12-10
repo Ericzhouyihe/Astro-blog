@@ -13,8 +13,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第10章 Harness 工程：大脑的工程化外壳](https://ai-agent-guide.xiaofuge.cn/#ch10)
 
-## 第10章 Harness 工程：大脑的工程化外壳
-
 模型不动，只优化 Harness 就提升 10 倍——大脑的工程化体系
 
 ## 10.1 三个范式：Prompt → Context → Harness

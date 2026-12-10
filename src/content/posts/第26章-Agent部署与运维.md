@@ -15,8 +15,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第26章 Agent 部署与运维](https://ai-agent-guide.xiaofuge.cn/#ch26)
 
-## 第26章 Agent 部署与运维
-
 从 Demo 到生产——部署、监控、灰度、CI/CD 全流程
 
 ## 26.1 Demo 能跑 ≠ 生产能用

@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第13章 LLM-Wiki：知识编译与持久化](https://ai-agent-guide.xiaofuge.cn/#ch13)
 
-## 第13章 LLM-Wiki：知识编译与持久化
-
 第三篇：Agent 的知识 — 从 Karpathy 方法论到工业级实现：让知识被编译一次、持续维护，而非每次从头检索
 
 ## 13.1 什么是 LLM-Wiki

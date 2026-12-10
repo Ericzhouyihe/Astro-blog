@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第17章 CLI 能力：Agent 操作本地工具](https://ai-agent-guide.xiaofuge.cn/#ch17)
 
-## 第17章 CLI 能力：Agent 操作本地工具
-
 让 Agent 操控 Git、Docker、Maven……一切 CLI 工具皆为 Agent 的手脚
 
 ## 17.1 为什么 CLI 能力是 Agent 的关键突破

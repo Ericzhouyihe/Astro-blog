@@ -15,8 +15,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第12章 RAG：检索增强生成](https://ai-agent-guide.xiaofuge.cn/#ch12)
 
-## 第12章 RAG：检索增强生成
-
 第三篇：Agent 的知识 — 让 Agent 拥有"外挂知识库"——从向量检索到生产级 RAG
 
 ## 12.1 为什么 Agent 需要 RAG？

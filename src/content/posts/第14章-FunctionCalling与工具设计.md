@@ -13,8 +13,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第14章 Function Calling 与工具设计](https://ai-agent-guide.xiaofuge.cn/#ch14)
 
-## 第14章 Function Calling 与工具设计
-
 从单次调用到智能路由——工具系统的工程实践
 
 🔧 这章最重要的不是工具多，而是闭环完整

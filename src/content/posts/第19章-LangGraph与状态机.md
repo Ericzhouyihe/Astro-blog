@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第19章 LangGraph 与状态机](https://ai-agent-guide.xiaofuge.cn/#ch19)
 
-## 第19章 LangGraph 与状态机
-
 用图结构构建可控的 Agent 工作流
 
 ## 19.1 LangGraph：把 Agent 流程变成图

@@ -1,6 +1,6 @@
 # 一人一口粥
 
-[eric zhou](https://github.com/Ericzhouyihe) 的中文技术博客，记录算法、计算机视觉和工程实践。主题为 [AstroPaper v7.2.1](https://github.com/satnaing/astro-paper/tree/v7.2.1)。
+[一人一口粥](https://github.com/Ericzhouyihe) 的中文技术博客，记录算法、计算机视觉和工程实践。主题为 [AstroPaper v7.2.1](https://github.com/satnaing/astro-paper/tree/v7.2.1)。
 
 ## 本地运行
 

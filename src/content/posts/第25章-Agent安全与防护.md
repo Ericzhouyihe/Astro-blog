@@ -14,8 +14,6 @@ url: "https://ai-agent-guide.xiaofuge.cn/"
 ---
 > 引用自：小傅哥「AI Agent 智能体」 · [第25章 Agent 安全与防护](https://ai-agent-guide.xiaofuge.cn/#ch25)
 
-## 第25章 Agent 安全与防护
-
 当 Agent 拥有了工具调用能力，安全就不再是可选项
 
 ## 25.1 Agent 面临的安全威胁
