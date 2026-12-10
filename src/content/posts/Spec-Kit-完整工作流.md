@@ -43,14 +43,16 @@ specify version
 specify self check
 
 # 3. 指令一键更新
-specify self upgrade
+uv tool install specify-cli --force
 
 # 先查看当前安装了哪些集成
 specify integration status
 
 # 然后逐个升级（以 claude 和 codex 为例）
-specify integration upgrade claude
-specify integration upgrade codex
+specify integration upgrade claude --force
+specify integration upgrade codex --force
+specify integration upgrade dsh --force
+specify integration upgrade zcode --force
 ```
 
 关于 `uv tool`、工具目录和缓存管理，可参考 [uv 常用指令](./uv-常用指令.md)。
