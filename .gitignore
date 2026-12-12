@@ -1,9 +1,12 @@
-.claude
-/.zcode/
-.obsidian
-.claudian
-# Copilot for Obsidian: plugin cache, installed skills and chat history
-.copilot
+# ide
+.claude/
+.zcode/
+.obsidian/
+.claudian/
+.copilot/
+.openidea/
+.idea/
+
 src/content/posts/copilot
 src/content/posts/template/*
 
@@ -24,5 +27,5 @@ pnpm-debug.log*
 package-lock.json
 bun.lockb
 yarn.lock
-.idea
+
 *.iml
