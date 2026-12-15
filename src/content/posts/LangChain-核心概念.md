@@ -1,12 +1,7 @@
 ---
 title: LangChain 核心概念：Runnable、LCEL、Chain 与 LangGraph
 published: 2026-09-15
-tags:
-  - LangChain
-  - Runnable
-  - LCEL
-  - LangGraph
-  - Agent
+tags: [LangChain, Runnable, LCEL, LangGraph, Agent]
 category: Python 与 AI 应用开发
 description: 梳理 LangChain 中 Runnable、LCEL 与 Chain 的关系，介绍串行、并行、分支和兜底等组合方式，并说明固定流程何时应升级为 LangGraph 工作流。
 ---

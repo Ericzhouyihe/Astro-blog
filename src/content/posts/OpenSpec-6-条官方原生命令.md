@@ -2,12 +2,7 @@
 title: "OpenSpec 6 条官方原生命令"
 published: 2026-09-12
 category: 工具、环境与工作流
-tags:
-  - OpenSpec
-  - 规范驱动开发
-  - AI编程
-  - 开发工作流
-  - 命令行工具
+tags: [OpenSpec, 规范驱动开发, AI编程, 开发工作流, 命令行工具]
 description: 介绍 OpenSpec 的 6 条官方原生命令、适用场景与标准执行顺序，并总结需求修订、规格同步、编码实现和变更归档的关键注意事项。
 ---
 

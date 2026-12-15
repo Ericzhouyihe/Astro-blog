@@ -2,12 +2,7 @@
 title: Spec Kit 完整工作流：从需求规格到代码实现
 published: 2026-09-22
 category: 工具、环境与工作流
-tags:
-  - Spec_Kit
-  - 规范驱动开发
-  - AI编程
-  - 开发工作流
-  - Codex
+tags: [Spec_Kit, 规范驱动开发, AI编程, 开发工作流, Codex]
 description: 介绍 Spec Kit 在已有项目中的安装与初始化方法，梳理 Constitution、Specify、Clarify、Plan、Checklist、Tasks、Analyze、Implement 和 Converge 的完整规范驱动开发流程。
 ---
 可以把 **Spec Kit** 理解成：

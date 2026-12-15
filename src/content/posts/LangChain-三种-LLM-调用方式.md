@@ -1,13 +1,7 @@
 ﻿---
 title: "LangChain 三种 LLM 调用方式"
 published: 2026-09-15
-tags:
-  - LangChain
-  - LLM
-  - Python
-  - 异步编程
-  - 流式输出
-  - 批量调用
+tags: [LangChain, LLM, Python, 异步编程, 流式输出, 批量调用]
 category: Python 与 AI 应用开发
 description: 对比 LangChain 中 ainvoke、stream 与 batch 三种 LLM 调用方式，说明它们在异步并发、流式输出和批量处理场景中的作用、用法与区别。
 ---

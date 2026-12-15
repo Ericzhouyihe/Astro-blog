@@ -2,12 +2,7 @@
 title: "RNN、LSTM 与 GRU：从记忆到门控机制"
 published: 2026-09-12
 category: 机器学习与深度学习
-tags:
-  - 深度学习
-  - NLP
-  - RNN
-  - LSTM
-  - GRU
+tags: [深度学习, NLP, RNN, LSTM, GRU]
 description: "从直觉出发理解 RNN 的隐藏状态与长期依赖问题，以及 LSTM、GRU 如何通过门控机制改进序列记忆，并梳理它们与 Transformer 的关系。"
 ---
 

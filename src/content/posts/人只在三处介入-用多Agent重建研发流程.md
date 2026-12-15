@@ -2,12 +2,7 @@
 title: 人只在三处介入：用多 Agent 重建研发流程｜Agentic AICon深圳站演讲实录
 published: 2026-11-13
 category: 外部文章
-tags:
-  - 多Agent
-  - AI编程
-  - 研发流程
-  - 状态机
-  - 知识库
+tags: [多Agent, AI编程, 研发流程, 状态机, 知识库]
 description: 腾讯 PCG 社交安全中心用多 Agent、结构化 Spec 与状态机重建研发流程：九个阶段、三处人工介入，半年端到端交付 335 个生产需求，单需求中位耗时 106 分钟。
 ---
 

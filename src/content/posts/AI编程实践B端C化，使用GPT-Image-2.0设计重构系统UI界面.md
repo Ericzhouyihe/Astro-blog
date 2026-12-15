@@ -2,12 +2,7 @@
 title: AI编程实践，B端C化，使用GPT-Image-2.0设计重构系统UI界面
 published: 2026-04-28
 category: 外部文章
-tags:
-  - AI编程
-  - UI设计
-  - GPT-Image
-  - VibeCoding
-  - 转载
+tags: [AI编程, UI设计, GPT-Image, VibeCoding, 转载]
 description: 介绍B端C化的设计理念，并实操演示一条AI驱动的UI设计流水线：用ClaudeCode生成原型项目，GPT-Image-2.0生成高保真UI设计稿与设计规范，再借助Google Stitch、Trae等工具将规范还原为可落地的前端代码。
 ---
 
